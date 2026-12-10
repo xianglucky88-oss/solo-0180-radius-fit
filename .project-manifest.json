@@ -1,0 +1,507 @@
+{
+  "name": "solo-0180-radius-fit",
+  "project_shape": "library",
+  "modules": [
+    {
+      "id": "acceptance",
+      "path": "radiusfit/acceptance.py",
+      "responsibility": "Trust-region decision made from separately measured costs.",
+      "entries": [
+        "Decision",
+        "assess"
+      ]
+    },
+    {
+      "id": "agreement",
+      "path": "radiusfit/agreement.py",
+      "responsibility": "Compare supplied Jacobians to independent feasible numerical probes.",
+      "entries": [
+        "Agreement",
+        "compare"
+      ]
+    },
+    {
+      "id": "blocks",
+      "path": "radiusfit/blocks.py",
+      "responsibility": "Residual group declarations and scalar error scales.",
+      "entries": [
+        "Block"
+      ]
+    },
+    {
+      "id": "bounds",
+      "path": "radiusfit/bounds.py",
+      "responsibility": "Closed parameter intervals, including fixed coordinates.",
+      "entries": [
+        "Bounds"
+      ]
+    },
+    {
+      "id": "budget",
+      "path": "radiusfit/budget.py",
+      "responsibility": "Invocation accounting shared by residual and derivative callbacks.",
+      "entries": [
+        "BudgetExhausted",
+        "Budget"
+      ]
+    },
+    {
+      "id": "cauchy",
+      "path": "radiusfit/cauchy.py",
+      "responsibility": "Steepest-descent fallback for a clipped quadratic trial.",
+      "entries": [
+        "step"
+      ]
+    },
+    {
+      "id": "comparison",
+      "path": "radiusfit/comparison.py",
+      "responsibility": "Compare feasible solutions using a shared held-out residual model.",
+      "entries": [
+        "Score",
+        "score"
+      ]
+    },
+    {
+      "id": "controller",
+      "path": "radiusfit/controller.py",
+      "responsibility": "Radius updates driven by model agreement and observed boundary use.",
+      "entries": [
+        "updated_radius"
+      ]
+    },
+    {
+      "id": "curvature",
+      "path": "radiusfit/curvature.py",
+      "responsibility": "Weighted Gauss-Newton normal operator in solver coordinates.",
+      "entries": [
+        "Curvature"
+      ]
+    },
+    {
+      "id": "derivatives",
+      "path": "radiusfit/derivatives.py",
+      "responsibility": "Analytic Jacobian handling and normalization.",
+      "entries": [
+        "analytic",
+        "scaled_rows"
+      ]
+    },
+    {
+      "id": "differences",
+      "path": "radiusfit/differences.py",
+      "responsibility": "Bound-aware numerical probes using central or one-sided differences.",
+      "entries": [
+        "probe",
+        "column",
+        "rows"
+      ]
+    },
+    {
+      "id": "identifiability",
+      "path": "radiusfit/identifiability.py",
+      "responsibility": "Numerical rank and coordinate selection for locally identifiable columns.",
+      "entries": [
+        "RankReport",
+        "rank_report"
+      ]
+    },
+    {
+      "id": "influence",
+      "path": "radiusfit/influence.py",
+      "responsibility": "Per-group robust weight and score diagnostics at a feasible point.",
+      "entries": [
+        "Influence",
+        "summary"
+      ]
+    },
+    {
+      "id": "linearize",
+      "path": "radiusfit/linearize.py",
+      "responsibility": "Assembly of the local weighted least-squares model.",
+      "entries": [
+        "Linearization",
+        "linearize"
+      ]
+    },
+    {
+      "id": "losses",
+      "path": "radiusfit/losses.py",
+      "responsibility": "Robust losses returning cost and influence divided by residual.",
+      "entries": [
+        "Quadratic",
+        "check_cutoff",
+        "Huber",
+        "SoftL1"
+      ]
+    },
+    {
+      "id": "model",
+      "path": "radiusfit/model.py",
+      "responsibility": "Calibration model and point validation.",
+      "entries": [
+        "Model"
+      ]
+    },
+    {
+      "id": "objective",
+      "path": "radiusfit/objective.py",
+      "responsibility": "Cost and iteratively reweighted residual coefficients.",
+      "entries": [
+        "weights"
+      ]
+    },
+    {
+      "id": "observations",
+      "path": "radiusfit/observations.py",
+      "responsibility": "Collection of normalized residual observations.",
+      "entries": [
+        "InvalidResidual",
+        "Observation",
+        "observe"
+      ]
+    },
+    {
+      "id": "pivot",
+      "path": "radiusfit/pivot.py",
+      "responsibility": "Pivoted modified Gram-Schmidt rank estimate for weighted Jacobian columns.",
+      "entries": [
+        "reveal"
+      ]
+    },
+    {
+      "id": "profile",
+      "path": "radiusfit/profile.py",
+      "responsibility": "Refit nuisance parameters against explicitly fixed coordinate values.",
+      "entries": [
+        "scan"
+      ]
+    },
+    {
+      "id": "projected",
+      "path": "radiusfit/projected.py",
+      "responsibility": "Identify fixed and outward-pointing gradient coordinates.",
+      "entries": [
+        "active",
+        "restrict"
+      ]
+    },
+    {
+      "id": "scales",
+      "path": "radiusfit/scales.py",
+      "responsibility": "Change of coordinates between physical and solver units.",
+      "entries": [
+        "validated",
+        "to_physical",
+        "to_scaled"
+      ]
+    },
+    {
+      "id": "settings",
+      "path": "radiusfit/settings.py",
+      "responsibility": "Validated work limits and tolerances.",
+      "entries": [
+        "Settings"
+      ]
+    },
+    {
+      "id": "solution",
+      "path": "radiusfit/solution.py",
+      "responsibility": "Fit result with the last accepted point and observed termination details.",
+      "entries": [
+        "Solution"
+      ]
+    },
+    {
+      "id": "solve",
+      "path": "radiusfit/solve.py",
+      "responsibility": "Bounded robust trust-region iteration.",
+      "entries": [
+        "solve"
+      ]
+    },
+    {
+      "id": "steihaug",
+      "path": "radiusfit/steihaug.py",
+      "responsibility": "Truncated conjugate gradients for a projected normal operator.",
+      "entries": [
+        "step"
+      ]
+    },
+    {
+      "id": "stopping",
+      "path": "radiusfit/stopping.py",
+      "responsibility": "Termination criteria and explicit report status values.",
+      "entries": [
+        "Status",
+        "after_trial"
+      ]
+    },
+    {
+      "id": "trace",
+      "path": "radiusfit/trace.py",
+      "responsibility": "Immutable evidence for each completed trial.",
+      "entries": [
+        "StepRecord"
+      ]
+    },
+    {
+      "id": "trace_summary",
+      "path": "radiusfit/trace_summary.py",
+      "responsibility": "Summarize observed trial agreement and accepted objective reductions.",
+      "entries": [
+        "TraceSummary",
+        "summarize"
+      ]
+    },
+    {
+      "id": "trial",
+      "path": "radiusfit/trial.py",
+      "responsibility": "Map a proposal to the feasible box and score its actual displacement.",
+      "entries": [
+        "Trial",
+        "trial"
+      ]
+    },
+    {
+      "id": "truststep",
+      "path": "radiusfit/truststep.py",
+      "responsibility": "Intersection of a trial direction with a Euclidean trust sphere.",
+      "entries": [
+        "sphere_intersection"
+      ]
+    },
+    {
+      "id": "vectors",
+      "path": "radiusfit/vectors.py",
+      "responsibility": "Small vector operations with stable accumulation.",
+      "entries": [
+        "dot",
+        "norm",
+        "move"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "nonlinear",
+      "name": "接受步下降与轨迹归总一致",
+      "entry": "examples.workflows.nonlinear",
+      "module_ids": [
+        "solve",
+        "linearize",
+        "curvature",
+        "steihaug",
+        "acceptance",
+        "controller",
+        "trace_summary"
+      ],
+      "steps": [
+        "运行 nonlinear 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "接受步下降与轨迹归总一致，残差谷收敛",
+      "failure": "预测失准时拒绝试步并缩小半径",
+      "verification": "python3 -m examples.workflows nonlinear"
+    },
+    {
+      "id": "box-boundary",
+      "name": "外部最优点投影到上界并报告投影驻定",
+      "entry": "examples.workflows.box_boundary",
+      "module_ids": [
+        "solve",
+        "bounds",
+        "differences",
+        "projected"
+      ],
+      "steps": [
+        "运行 box-boundary 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "外部最优点投影到上界并报告投影驻定",
+      "failure": "普通梯度非零时仍区分约束驻定",
+      "verification": "python3 -m examples.workflows box-boundary"
+    },
+    {
+      "id": "fixed-coordinate",
+      "name": "固定坐标下其余参数再拟合且剖面代价可闭式复核",
+      "entry": "examples.workflows.fixed_coordinate",
+      "module_ids": [
+        "profile",
+        "bounds",
+        "solve",
+        "linearize"
+      ],
+      "steps": [
+        "运行 fixed-coordinate 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "固定坐标下其余参数再拟合且剖面代价可闭式复核",
+      "failure": "超出原参数区间的固定值会拒绝",
+      "verification": "python3 -m examples.workflows fixed-coordinate"
+    },
+    {
+      "id": "robust-outlier",
+      "name": "Huber 和 SoftL1 恢复稳健估计并分组返回权重",
+      "entry": "examples.workflows.robust_outlier",
+      "module_ids": [
+        "blocks",
+        "losses",
+        "objective",
+        "solve",
+        "influence"
+      ],
+      "steps": [
+        "运行 robust-outlier 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "Huber 和 SoftL1 恢复稳健估计并分组返回权重",
+      "failure": "大残差组的稳健权重下降",
+      "verification": "python3 -m examples.workflows robust-outlier"
+    },
+    {
+      "id": "agreement",
+      "name": "缩放后解析导数与边界可行差分一致",
+      "entry": "examples.workflows.agreement",
+      "module_ids": [
+        "model",
+        "observations",
+        "derivatives",
+        "differences",
+        "agreement"
+      ],
+      "steps": [
+        "运行 agreement 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "缩放后解析导数与边界可行差分一致",
+      "failure": "不访问边界外点",
+      "verification": "python3 -m examples.workflows agreement"
+    },
+    {
+      "id": "mixed-rows",
+      "name": "两种导数来源在线性化中使用一致列单位",
+      "entry": "examples.workflows.mixed_rows",
+      "module_ids": [
+        "blocks",
+        "derivatives",
+        "differences",
+        "linearize",
+        "scales",
+        "solve"
+      ],
+      "steps": [
+        "运行 mixed-rows 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "两种导数来源在线性化中使用一致列单位",
+      "failure": "导数或残差维度错配会拒绝",
+      "verification": "python3 -m examples.workflows mixed-rows"
+    },
+    {
+      "id": "rank-deficit",
+      "name": "把依赖列和固定坐标分开",
+      "entry": "examples.workflows.rank_deficit",
+      "module_ids": [
+        "identifiability",
+        "linearize",
+        "pivot",
+        "projected"
+      ],
+      "steps": [
+        "运行 rank-deficit 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "把依赖列和固定坐标分开",
+      "failure": "不替病态列报告满秩",
+      "verification": "python3 -m examples.workflows rank-deficit"
+    },
+    {
+      "id": "held-out",
+      "name": "独立留出组按统一残差代价比较",
+      "entry": "examples.workflows.held_out",
+      "module_ids": [
+        "comparison",
+        "model",
+        "observations",
+        "objective"
+      ],
+      "steps": [
+        "运行 held-out 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "独立留出组按统一残差代价比较",
+      "failure": "不可行参数无法参与排序",
+      "verification": "python3 -m examples.workflows held-out"
+    },
+    {
+      "id": "callback-limit",
+      "name": "预算前后分别保留未观测和已知的最后成本",
+      "entry": "examples.workflows.callback_limit",
+      "module_ids": [
+        "model",
+        "budget",
+        "observations",
+        "solve",
+        "stopping"
+      ],
+      "steps": [
+        "运行 callback-limit 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "预算前后分别保留未观测和已知的最后成本",
+      "failure": "半完成评估不会覆盖已提交解",
+      "verification": "python3 -m examples.workflows callback-limit"
+    },
+    {
+      "id": "invalid-trial",
+      "name": "不可计算后回缩并接受可计算的试步",
+      "entry": "examples.workflows.invalid_trial",
+      "module_ids": [
+        "observations",
+        "trial",
+        "acceptance",
+        "controller",
+        "solve"
+      ],
+      "steps": [
+        "运行 invalid-trial 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "不可计算后回缩并接受可计算的试步",
+      "failure": "非有限试步不提交",
+      "verification": "python3 -m examples.workflows invalid-trial"
+    },
+    {
+      "id": "infeasible-start",
+      "name": "在回调前判定起点合法性",
+      "entry": "examples.workflows.infeasible_start",
+      "module_ids": [
+        "model",
+        "bounds",
+        "solve",
+        "observations"
+      ],
+      "steps": [
+        "运行 infeasible-start 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "在回调前判定起点合法性",
+      "failure": "非法初值不执行残差回调",
+      "verification": "python3 -m examples.workflows infeasible-start"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "参数界可行投影",
+      "异尺度残差",
+      "Huber 与 SoftL1 重加权",
+      "边界单侧差分",
+      "Gauss–Newton 算子",
+      "截断共轭梯度",
+      "试步接受与半径调节",
+      "秩揭示",
+      "固定坐标再拟合"
+    ]
+  }
+}

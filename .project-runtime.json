@@ -1,0 +1,56 @@
+{
+  "project_shape": "library",
+  "language": "Python",
+  "runtime": "Python 3.11.2",
+  "source_extensions": [
+    ".py"
+  ],
+  "testing": "deferred",
+  "build_command": "python3 -m compileall -q radiusfit examples",
+  "workflow_checks": [
+    {
+      "workflow_id": "nonlinear",
+      "command": "python3 -m examples.workflows nonlinear"
+    },
+    {
+      "workflow_id": "box-boundary",
+      "command": "python3 -m examples.workflows box-boundary"
+    },
+    {
+      "workflow_id": "fixed-coordinate",
+      "command": "python3 -m examples.workflows fixed-coordinate"
+    },
+    {
+      "workflow_id": "robust-outlier",
+      "command": "python3 -m examples.workflows robust-outlier"
+    },
+    {
+      "workflow_id": "agreement",
+      "command": "python3 -m examples.workflows agreement"
+    },
+    {
+      "workflow_id": "mixed-rows",
+      "command": "python3 -m examples.workflows mixed-rows"
+    },
+    {
+      "workflow_id": "rank-deficit",
+      "command": "python3 -m examples.workflows rank-deficit"
+    },
+    {
+      "workflow_id": "held-out",
+      "command": "python3 -m examples.workflows held-out"
+    },
+    {
+      "workflow_id": "callback-limit",
+      "command": "python3 -m examples.workflows callback-limit"
+    },
+    {
+      "workflow_id": "invalid-trial",
+      "command": "python3 -m examples.workflows invalid-trial"
+    },
+    {
+      "workflow_id": "infeasible-start",
+      "command": "python3 -m examples.workflows infeasible-start"
+    }
+  ]
+}
