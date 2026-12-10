@@ -129,9 +129,64 @@ def infeasible_start():
     raise AssertionError('out-of-box point accepted')
 
 
+
+def _joint_calibration():
+    from radiusfit import Block, Bounds, Experiment, JointCalibration, Model, ParameterMap
+
+    bounds = Bounds((-10, -10), (10, 10))
+    experiments = []
+    for name, center, mapping in (('anchor', 2, (1, 0)), ('sensor-a', 5, (1, 1)), ('sensor-b', 1, (1, -1))):
+        residual = lambda p, value=center: (p[0] - value,)
+        model = Model((Block('reading', 1, residual, lambda p: ((1.0,),)),), Bounds((-20,), (20,)))
+        experiments.append(Experiment(name, model, ParameterMap((mapping,), (0,))))
+    return JointCalibration(experiments, bounds)
+
+
+def shared_calibration():
+    calibration = _joint_calibration()
+    result = calibration.fit((0, 0))
+    assert abs(result.shared.point[0] - 8 / 3) < 1e-8 and abs(result.shared.point[1] - 2) < 1e-8
+    return result.shared.point, result.experiments
+
+
+def holdout_experiments():
+    from radiusfit import leave_experiments_out
+
+    calibration = _joint_calibration()
+    fitted = calibration.fit((0, 0))
+    held, = leave_experiments_out(calibration, fitted, (('anchor',),))
+    assert abs(held.training_fit.shared.point[0] - 3) < 1e-8 and held.excess_cost > 0
+    return held.heldout_costs, held.reference_costs, held.validation_callbacks
+
+
+def information_design():
+    from radiusfit import Measurement, local_information, select_measurements
+
+    calibration = _joint_calibration()
+    point = calibration.fit((0, 0)).shared.point
+    information = local_information(calibration.model, point)
+    plan = select_measurements(information, (Measurement('slope', ((0, 1),)),
+                                              Measurement('intercept', ((1, 0),))), 1)
+    assert plan.steps[0].measurement == 'slope' and plan.remaining == 0
+    return plan.steps, plan.excluded
+
+
+def contrast_design():
+    from radiusfit import Measurement, local_information, select_measurements
+
+    calibration = _joint_calibration()
+    information = local_information(calibration.model, (0, 0))
+    plan = select_measurements(information, (Measurement('slope', ((0, 3),)),
+                                              Measurement('intercept', ((1, 0),))), 1,
+                               contrasts=((1, 0),), criterion='contrast')
+    assert plan.steps[0].measurement == 'intercept'
+    assert plan.steps[0].variances[0] < plan.initial_variances[0]
+    return plan.initial_variances, plan.steps[0].variances
+
 WORKFLOWS = (nonlinear, box_boundary, fixed_coordinate, robust_outlier, agreement, mixed_rows,
              rank_deficit, held_out, callback_limit, invalid_trial, infeasible_start)
 
+WORKFLOWS += (shared_calibration, holdout_experiments, information_design, contrast_design,)
 
 def main():
     from argparse import ArgumentParser

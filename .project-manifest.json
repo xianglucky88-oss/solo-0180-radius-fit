@@ -88,6 +88,17 @@
       ]
     },
     {
+      "id": "design",
+      "path": "radiusfit/design.py",
+      "responsibility": "Cost-aware sequential selection of grouped follow-up measurements.",
+      "entries": [
+        "Measurement",
+        "DesignStep",
+        "Design",
+        "select_measurements"
+      ]
+    },
+    {
       "id": "differences",
       "path": "radiusfit/differences.py",
       "responsibility": "Bound-aware numerical probes using central or one-sided differences.",
@@ -113,6 +124,25 @@
       "entries": [
         "Influence",
         "summary"
+      ]
+    },
+    {
+      "id": "information",
+      "path": "radiusfit/information.py",
+      "responsibility": "Recompute local information on declared free coordinates using solver weights.",
+      "entries": [
+        "Information",
+        "local_information"
+      ]
+    },
+    {
+      "id": "joint",
+      "path": "radiusfit/joint.py",
+      "responsibility": "Compose multiple experiments with shared parameters and local nuisance parameters.",
+      "entries": [
+        "Experiment",
+        "JointFit",
+        "JointCalibration"
       ]
     },
     {
@@ -162,6 +192,14 @@
       ]
     },
     {
+      "id": "parameter_map",
+      "path": "radiusfit/parameter_map.py",
+      "responsibility": "Bind a local parameter vector to shared calibration coordinates.",
+      "entries": [
+        "ParameterMap"
+      ]
+    },
+    {
       "id": "pivot",
       "path": "radiusfit/pivot.py",
       "responsibility": "Pivoted modified Gram-Schmidt rank estimate for weighted Jacobian columns.",
@@ -184,6 +222,15 @@
       "entries": [
         "active",
         "restrict"
+      ]
+    },
+    {
+      "id": "refit",
+      "path": "radiusfit/refit.py",
+      "responsibility": "Hold out whole experiments and compare their errors in observation units.",
+      "entries": [
+        "Holdout",
+        "leave_experiments_out"
       ]
     },
     {
@@ -261,6 +308,14 @@
       "entries": [
         "Trial",
         "trial"
+      ]
+    },
+    {
+      "id": "triangular",
+      "path": "radiusfit/triangular.py",
+      "responsibility": "Incremental square-root information factor in shared solver coordinates.",
+      "entries": [
+        "SquareRootInformation"
       ]
     },
     {
@@ -489,6 +544,79 @@
       "success": "在回调前判定起点合法性",
       "failure": "非法初值不执行残差回调",
       "verification": "python3 -m examples.workflows infeasible-start"
+    },
+    {
+      "id": "shared-calibration",
+      "name": "共享参数跨实验恢复",
+      "entry": "examples.workflows.shared_calibration",
+      "module_ids": [
+        "parameter_map",
+        "joint",
+        "blocks",
+        "model",
+        "linearize",
+        "solve"
+      ],
+      "steps": [
+        "运行 shared-calibration 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "共享参数跨实验恢复，且输出各实验的局部物理坐标",
+      "failure": "局部残差或解析导数落在错误坐标",
+      "verification": "python3 -m examples.workflows shared-calibration"
+    },
+    {
+      "id": "holdout-experiments",
+      "name": "整实验留出并独立评分",
+      "entry": "examples.workflows.holdout_experiments",
+      "module_ids": [
+        "refit",
+        "joint",
+        "objective",
+        "budget"
+      ],
+      "steps": [
+        "运行 holdout-experiments 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "整实验留出并独立评分，保留共享参数重拟合和评估调用数",
+      "failure": "留出观测泄露到训练或两侧评分口径不同",
+      "verification": "python3 -m examples.workflows holdout-experiments"
+    },
+    {
+      "id": "information-design",
+      "name": "在预算内挑选能增加局部信息的测量组",
+      "entry": "examples.workflows.information_design",
+      "module_ids": [
+        "information",
+        "design",
+        "triangular",
+        "projected"
+      ],
+      "steps": [
+        "运行 information-design 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "在预算内挑选能增加局部信息的测量组，记录剩余预算及增益",
+      "failure": "活跃约束进了自由坐标或忽略测量成本",
+      "verification": "python3 -m examples.workflows information-design"
+    },
+    {
+      "id": "contrast-design",
+      "name": "按指定物理对比量减少预测方差",
+      "entry": "examples.workflows.contrast_design",
+      "module_ids": [
+        "information",
+        "design",
+        "triangular"
+      ],
+      "steps": [
+        "运行 contrast-design 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "按指定物理对比量减少预测方差，记录初值和更新值",
+      "failure": "方差在缩放坐标与物理坐标间错配",
+      "verification": "python3 -m examples.workflows contrast-design"
     }
   ],
   "complexity": {
@@ -501,7 +629,11 @@
       "截断共轭梯度",
       "试步接受与半径调节",
       "秩揭示",
-      "固定坐标再拟合"
+      "固定坐标再拟合",
+      "共享坐标链式拉回",
+      "整实验留出",
+      "Givens 信息因子更新",
+      "按成本的测量设计"
     ]
   }
 }
