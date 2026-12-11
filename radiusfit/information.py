@@ -15,11 +15,34 @@ class Information:
     rows: tuple[tuple[float, ...], ...]
     callbacks: int
 
+    def selected_scales(self):
+        """Return one parameter scale per retained free coordinate.
+
+        ``scales`` is normally recorded per retained coordinate.  Accepting a
+        full calibration-length tuple as well keeps equivalent descriptions of
+        the same query interchangeable.
+        """
+        if len(self.scales) == len(self.coordinates):
+            return tuple(self.scales)
+        if len(self.scales) == len(self.point):
+            return tuple(self.scales[index] for index in self.coordinates)
+        raise ValueError('information scales must match coordinates or calibration dimension')
+
     def contrast(self, physical_gradient):
+        """Express a physical gradient in the solver coordinates this query kept.
+
+        ``physical_gradient`` may be given over the whole calibration vector or
+        already over just :attr:`coordinates`.  Coordinates excluded by the
+        information query (fixed or locked at a bound) are simply not used, so
+        both descriptions of the same physical target select the same columns.
+        """
         gradient = tuple(physical_gradient)
-        if len(gradient) != len(self.point):
-            raise ValueError('contrast gradient must match calibration dimension')
-        return tuple(gradient[i] * scale for i, scale in zip(self.coordinates, self.scales))
+        scales = self.selected_scales()
+        if len(gradient) == len(self.point):
+            return tuple(gradient[i] * scale for i, scale in zip(self.coordinates, scales))
+        if len(gradient) == len(self.coordinates):
+            return tuple(value * scale for value, scale in zip(gradient, scales))
+        raise ValueError('contrast gradient must match calibration or free-coordinate dimension')
 
 
 def local_information(model, point, settings=Settings(), *, ignore_active=False):

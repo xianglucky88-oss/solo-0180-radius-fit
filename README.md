@@ -31,6 +31,6 @@ python3 -m examples.workflows all
 | `shared-calibration` | 共享参数跨实验恢复，且输出各实验的局部物理坐标 |
 | `holdout-experiments` | 整实验留出并独立评分，保留共享参数重拟合和评估调用数 |
 | `information-design` | 在预算内挑选能增加局部信息的测量组，记录剩余预算及增益 |
-| `contrast-design` | 按指定物理对比量减少预测方差，记录初值和更新值 |
+| `contrast-design` | 按指定物理对比量减少预测方差，记录初值、每次的方差降幅与总降幅 |
 
 见 [计算规格](PROJECT_SPEC.md) 中的输入约定、数值与资源边界。
